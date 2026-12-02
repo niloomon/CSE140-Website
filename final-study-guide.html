@@ -54,6 +54,14 @@
   sup { font-size: 0.72em; line-height: 0; }
 
 
+  .note {
+    border-left: 3pt solid #c9a400;
+    background: #fff8dc;
+    padding: 4pt 9pt;
+    margin: 4pt 0 8pt 0;
+    font-weight: 600;
+  }
+
   /* Practice questions: on screen only */
   .toolbar button {
     font: inherit; font-size: 10pt;
@@ -147,7 +155,7 @@
   <ul>
     <li><details class="o"><summary>Define completeness and optimality, and state which of DFS, BFS, UCS, depth-limited search, iterative deepening, greedy and A* have each property</summary>
       <p class="qq">What do "complete" and "optimal" mean, and which of these algorithms are optimal?</p>
-      <details class="aa"><summary>Answer</summary><p>Complete: the algorithm finds a solution whenever one exists. Optimal: the solution it finds has the lowest cost. UCS is optimal. BFS and iterative deepening are optimal when every step costs the same. A* is optimal with an admissible heuristic in tree search and a consistent one in graph search. DFS, depth-limited search and greedy search are not optimal.</p></details>
+      <details class="aa"><summary>Answer</summary><p>Complete: the algorithm finds a solution whenever one exists. Optimal: the solution it finds has the lowest cost. UCS is optimal. BFS and iterative deepening are optimal when every step costs the same. A* is optimal with an admissible heuristic in tree search, and with a consistent one in graph search as we use it, where a state that has been expanded is never expanded again. DFS, depth-limited search and greedy search are not optimal.</p></details>
     </details></li>
     <li><details class="o"><summary>List what a search problem specifies: states, actions, how each action changes the state, goal test, step and path cost</summary>
       <p class="qq">For the 8-puzzle, what are the states, actions, goal test and cost?</p>
@@ -488,9 +496,9 @@
       <p class="qq">A state is labelled with a reward of +1, yet its value is 8.2. How can both be right?</p>
       <details class="aa"><summary>Answer</summary><p>The +1 is received once, on entering the state. The 8.2 is the expected total of all discounted rewards the agent will collect from that state onward.</p></details>
     </details></li>
-    <li><details class="o"><summary>Explain why the Bellman update has a max over actions, and what the resulting values mean with and without it</summary>
+    <li><details class="o"><summary>Explain why the Bellman update has a max over actions, and what the values mean once the updates have converged, with and without it</summary>
       <p class="qq">Why a max over actions but an average over next states?</p>
-      <details class="aa"><summary>Answer</summary><p>The agent chooses the action, so it takes the best one. The environment chooses the next state, so the agent can only average over the possibilities. With the max, the values are those of acting optimally; without it, they are the values of the fixed policy.</p></details>
+      <details class="aa"><summary>Answer</summary><p>The agent chooses the action, so it takes the best one. The environment chooses the next state, so the agent can only average over the possibilities. One update only gives a new estimate. Repeated until the values stop changing, the update with the max gives the values of acting optimally (V*), and the update without it gives the values of the fixed policy (V<sup>π</sup>).</p></details>
     </details></li>
     <li><details class="o"><summary>Compare V* with V<sup>π</sup>: V*(s) is at least as high as V<sup>π</sup>(s) for every policy π, and the two are equal when π is optimal</summary>
       <p class="qq">For some state s, a policy π has V<sup>π</sup>(s) = 6. Can V*(s) be 4? Can it be 6?</p>
@@ -610,6 +618,7 @@
 
 <!-- ============================== LOGIC ============================== -->
 <h2>Logic</h2>
+<p class="note">You will not be asked to convert sentences to CNF on the final.</p>
 <h3>Topics</h3>
 <p class="label">Knowledge representation and reasoning</p>
 <ul>
@@ -649,7 +658,8 @@
   <li>Why Generalized Modus Ponens is not complete</li>
   <li>Resolution: the rule; unit resolution (fast, not complete) vs. full resolution</li>
   <li>Resolution refutation in propositional and first-order logic: negate the goal, look for a contradiction</li>
-  <li>Conjunctive normal form, and converting sentences to it, including Skolemization</li>
+  <li>Conjunctive normal form: what it is</li>
+  <li>Skolemization: removing an existential quantifier with a new constant or a new function</li>
   <li>Resolution is sound and complete but exponential; first-order logic is semi-decidable</li>
   <li>Limitations of first-order logic (exceptions, uncertainty, time)</li>
 </ul>
@@ -694,7 +704,7 @@
     </details></li>
     <li><details class="o"><summary>Define Horn clause and conjunctive normal form</summary>
       <p class="qq">Give the shape of each.</p>
-      <details class="aa"><summary>Answer</summary><p>Horn clause: a conjunction of positive literals implying one positive literal, such as A ∧ B ⇒ X, which is the same as ¬A ∨ ¬B ∨ X. Conjunctive normal form: a conjunction of clauses, where each clause is a disjunction of literals.</p></details>
+      <details class="aa"><summary>Answer</summary><p>Horn clause: a clause with at most one positive literal. The form we use has exactly one, such as A ∧ B ⇒ X, which is the same as ¬A ∨ ¬B ∨ X. Conjunctive normal form: a conjunction of clauses, where each clause is a disjunction of literals.</p></details>
     </details></li>
     <li><details class="o"><summary>Say what UNIFY takes and what it returns</summary>
       <p class="qq">What are its input and output?</p>
@@ -704,13 +714,9 @@
       <p class="qq">What is the rule, and how does unit resolution restrict it?</p>
       <details class="aa"><summary>Answer</summary><p>From F ∨ P and ¬P ∨ G, infer F ∨ G. Unit resolution requires one of the two clauses to be a single literal. It is fast but not complete in general. Full resolution allows any two clauses.</p></details>
     </details></li>
-    <li><details class="o"><summary>List the steps of resolution refutation: convert to conjunctive normal form, add the negated goal, resolve until a contradiction appears</summary>
+    <li><details class="o"><summary>List the steps of resolution refutation: start with the KB as clauses in conjunctive normal form, add the negated goal, resolve until a contradiction appears</summary>
       <p class="qq">What signals that the proof has succeeded?</p>
       <details class="aa"><summary>Answer</summary><p>Two clauses resolve to nothing at all, such as R and ¬R. That is a contradiction, which shows the negated goal cannot hold.</p></details>
-    </details></li>
-    <li><details class="o"><summary>List the steps for converting a sentence to conjunctive normal form, in order</summary>
-      <p class="qq">Give the steps for first-order logic.</p>
-      <details class="aa"><summary>Answer</summary><p>Eliminate implications. Apply De Morgan's laws so negations sit on atoms only. Standardize variables. Move quantifiers left. Skolemize: eliminate existential quantifiers, then drop universal ones. Distribute ∨ over ∧. Flatten nested conjunctions and disjunctions. Propositional logic uses the same list without the three quantifier steps.</p></details>
     </details></li>
     <li><details class="o"><summary>Say what Skolemization does: it removes existential quantifiers by introducing a new constant or a new function</summary>
       <p class="qq">What replaces the existentially quantified variable?</p>
@@ -785,11 +791,7 @@
       <p class="qq">The KB contains (1) ¬cat(x) ∨ likes(x, Fish), (2) ¬cat(x) ∨ ¬likes(x, y) ∨ eats(x, y), and (3) cat(Ziggy). Prove eats(Ziggy, Fish) by resolution refutation, giving the substitution at each step.</p>
       <details class="aa"><summary>Answer</summary><p>(4) Negate the goal: ¬eats(Ziggy, Fish). (5) From 2 and 4 with {x/Ziggy, y/Fish}: ¬cat(Ziggy) ∨ ¬likes(Ziggy, Fish). (6) From 3 and 5: ¬likes(Ziggy, Fish). (7) From 1 and 6 with {x/Ziggy}: ¬cat(Ziggy). (8) From 3 and 7: nothing is left, which is a contradiction. So eats(Ziggy, Fish) is entailed.</p></details>
     </details></li>
-    <li><details class="o"><summary>Convert a propositional or first-order sentence to conjunctive normal form</summary>
-      <p class="qq">Convert P ⇒ (Q ∧ R).</p>
-      <details class="aa"><summary>Answer</summary><p>Eliminate the implication: ¬P ∨ (Q ∧ R). Distribute ∨ over ∧: (¬P ∨ Q) ∧ (¬P ∨ R).</p></details>
-    </details></li>
-    <li><details class="o"><summary>Skolemize a sentence: replace an existentially quantified variable with a new constant, or with a new function of the universally quantified variables it depends on</summary>
+    <li><details class="o"><summary>Skolemize a sentence: replace an existentially quantified variable with a new constant, or with a new function of the universally quantified variables whose scope it is inside</summary>
       <p class="qq">Skolemize ∃x P(x). Then Skolemize ∀x ∃y has(x, y).</p>
       <details class="aa"><summary>Answer</summary><p>P(A), where A is a new constant. For the second, has(x, F(x)), where F is a new function: y depends on x, so it becomes a function of x, and the universal quantifier is then dropped.</p></details>
     </details></li>
@@ -806,7 +808,7 @@
     </details></li>
     <li><details class="o"><summary>Explain why forward and backward chaining are fast, and why they need Horn clauses</summary>
       <p class="qq">Why is the restriction needed?</p>
-      <details class="aa"><summary>Answer</summary><p>Both rely on modus ponens alone, which needs rules of the form "these facts together imply this one fact". With every rule in that form, each rule needs to fire only once, so the work is linear in the size of the KB.</p></details>
+      <details class="aa"><summary>Answer</summary><p>Both rely on modus ponens alone, which needs rules of the form "these facts together imply this one fact". With every rule in that form, each rule needs to fire only once, so in propositional logic the work is linear in the size of the KB.</p></details>
     </details></li>
     <li><details class="o"><summary>Explain what propositional logic cannot express that first-order logic can</summary>
       <p class="qq">Why is JohnIsTall together with TallPeople ⇒ GoodAtBasketball not enough to conclude that John is good at basketball?</p>
@@ -826,7 +828,7 @@
     </details></li>
     <li><details class="o"><summary>Explain why a Skolem function, and not a single new constant, is needed when an existential quantifier sits inside a universal one</summary>
       <p class="qq">What goes wrong if ∀x person(x) ⇒ ∃y heart(y) ∧ has(x, y) is Skolemized with a constant H?</p>
-      <details class="aa"><summary>Answer</summary><p>It would say every person has H, the very same heart. A function F(x) gives each person their own.</p></details>
+      <details class="aa"><summary>Answer</summary><p>It would say every person has H, the very same heart. A function F(x) lets the heart depend on the person, so different people can have different hearts.</p></details>
     </details></li>
     <li><details class="o"><summary>Explain why deriving a contradiction from the KB plus the negated goal proves the goal</summary>
       <p class="qq">Why is that a proof?</p>
@@ -834,7 +836,7 @@
     </details></li>
     <li><details class="o"><summary>Compare truth tables, chaining and resolution on soundness, completeness, speed and the KB format each requires</summary>
       <p class="qq">Summarize the three.</p>
-      <details class="aa"><summary>Answer</summary><p>Truth tables: sound and complete, exponential, propositional logic only. Chaining: sound and linear, but needs Horn clauses and is complete only for them. Resolution: sound and complete, needs conjunctive normal form, exponential in the worst case.</p></details>
+      <details class="aa"><summary>Answer</summary><p>Truth tables: sound and complete, exponential, propositional logic only. Chaining: sound and, in propositional logic, linear; but it needs Horn clauses and is complete only for them. Resolution: sound and complete, needs conjunctive normal form, exponential in the worst case.</p></details>
     </details></li>
     <li><details class="o"><summary>Explain why Generalized Modus Ponens is not complete</summary>
       <p class="qq">Give a KB that entails something it cannot derive.</p>
