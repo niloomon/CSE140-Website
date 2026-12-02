@@ -131,6 +131,27 @@
   }
   .across details.aa > p { background: #fff; }
 
+  /* Feedback buttons: on screen only */
+  .fb { margin: 5pt 0 0 0; font-size: 9.5pt; color: #555; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .fb button, .pagefb button {
+    font: inherit; cursor: pointer; background: #fff; color: inherit;
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px;
+  }
+  .fb button:hover, .pagefb button:hover { border-color: var(--accent); }
+  .fb button.chosen { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .fb button:disabled { cursor: default; }
+  .pagefb {
+    background: #fff; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; margin: 18px 0 8px 0;
+  }
+  .pagefb h2 { font-size: 13pt; margin: 0 0 6px 0; }
+  .pagefb .fb { font-size: 10.5pt; }
+  .pagefb textarea {
+    display: block; width: 100%; min-height: 64px; margin: 10px 0 8px 0;
+    font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+  }
+  .fineprint { color: #666; font-size: 9pt; margin: 10px 0 0 0; }
+
   @media screen {
     html { scroll-behavior: smooth; }
     body { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; font-size: 16px; background: #fbfbfe; }
@@ -956,10 +977,122 @@
 
 </details>
 
+<section class="pagefb screen-only" id="pagefb">
+  <h2>Was this study guide useful?</h2>
+  <div class="fb">
+    <button type="button" data-v="yes">👍 Yes</button>
+    <button type="button" data-v="no">👎 Not really</button>
+    <span class="fbmsg"></span>
+  </div>
+  <textarea id="fbtext" maxlength="1000" placeholder="Optional: what would make it more useful?" aria-label="Optional comment"></textarea>
+  <button type="button" id="fbsend">Send comment</button> <span class="fbmsg" id="fbsent"></span>
+  <p class="fineprint">This page counts anonymous visits and clicks so your instructor can see what is useful. No names are collected.</p>
+</section>
+
 <script>
+  var bulkUntil = 0;
   function setAll(selector, open) {
+    bulkUntil = Date.now() + 800;   // opening everything at once is not logged answer by answer
     document.querySelectorAll(selector).forEach(function (d) { d.open = open; });
   }
+
+  // ---- Anonymous usage log: each event becomes one row in the instructor's Google Form ----
+  var LOG = {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSd5r2tcS2NHD-__5nA_Uzrk3MWWWFxD4EyC7APmt5WO6Q91Dg/formResponse',
+    event: 'entry.830545699', item: 'entry.1775679612', visitor: 'entry.1074988744', comment: 'entry.724659557'
+  };
+  var LOG_TEST = location.hash === '#logtest';                                   // marks rows as test-...
+  var LOG_ON = /(^|\.)github\.io$/.test(location.hostname) || LOG_TEST;          // off for local copies and PDFs
+  var VISITOR = null;
+  function store(key, value) {
+    try {
+      if (value === undefined) { return localStorage.getItem(key); }
+      localStorage.setItem(key, value);
+    } catch (e) {}
+    return null;
+  }
+  function visitorId() {
+    if (!VISITOR) { VISITOR = store('cse140sg-visitor'); }
+    if (!VISITOR) { VISITOR = 'v-' + Math.random().toString(36).slice(2, 10); store('cse140sg-visitor', VISITOR); }
+    return VISITOR;
+  }
+  function logEvent(event, item, comment) {
+    if (!LOG_ON) { return; }
+    try {
+      var d = new URLSearchParams();
+      d.append(LOG.event, (LOG_TEST ? 'test-' : '') + event);
+      d.append(LOG.item, item || 'page');
+      d.append(LOG.visitor, visitorId());
+      d.append(LOG.comment, comment || '-');        // the form requires every field
+      fetch(LOG.url, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  function itemLabel(aa) {
+    var sec = aa.closest('details.sec'), q = aa.previousElementSibling;
+    var s = sec ? sec.querySelector('summary h2').textContent : '';
+    var t = q && q.classList.contains('qq') ? q.textContent : '';
+    return (s + ' | ' + t).replace(/\s+/g, ' ').slice(0, 160);
+  }
+
+  // A thumbs up / thumbs down under every answer
+  document.querySelectorAll('details.aa').forEach(function (aa) {
+    var label = itemLabel(aa), key = 'cse140sg-vote-' + label.slice(0, 90), seen = false;
+    var box = document.createElement('div');
+    box.className = 'fb';
+    box.innerHTML = '<span>Was this question helpful?</span>' +
+      '<button type="button" data-v="up" aria-label="Helpful">👍</button>' +
+      '<button type="button" data-v="down" aria-label="Not helpful">👎</button><span class="fbmsg"></span>';
+    aa.appendChild(box);
+    function mark(v) {
+      box.querySelectorAll('button').forEach(function (b) {
+        b.disabled = true;
+        b.classList.toggle('chosen', b.getAttribute('data-v') === v);
+      });
+      box.querySelector('.fbmsg').textContent = 'Thanks!';
+    }
+    var earlier = store(key);
+    if (earlier) { mark(earlier); }
+    box.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        store(key, v); mark(v);
+        logEvent(v === 'up' ? 'helpful' : 'not-helpful', label);
+      });
+    });
+    aa.addEventListener('toggle', function () {
+      if (aa.open && !seen && Date.now() > bulkUntil) { seen = true; logEvent('answer-opened', label); }
+    });
+  });
+
+  // One question about the whole page, with an optional comment
+  (function () {
+    var box = document.getElementById('pagefb');
+    if (!box) { return; }
+    var buttons = box.querySelectorAll('.fb button'), msg = box.querySelector('.fb .fbmsg');
+    function mark(v) {
+      buttons.forEach(function (b) { b.disabled = true; b.classList.toggle('chosen', b.getAttribute('data-v') === v); });
+      msg.textContent = 'Thanks!';
+    }
+    var earlier = store('cse140sg-page-vote');
+    if (earlier) { mark(earlier); }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        store('cse140sg-page-vote', v); mark(v);
+        logEvent(v === 'yes' ? 'page-useful' : 'page-not-useful', 'page');
+      });
+    });
+    document.getElementById('fbsend').addEventListener('click', function () {
+      var t = document.getElementById('fbtext'), text = t.value.replace(/\s+/g, ' ').trim();
+      if (!text) { return; }
+      logEvent('comment', 'page', text.slice(0, 1000));
+      t.value = '';
+      document.getElementById('fbsent').textContent = 'Sent. Thank you!';
+    });
+  })();
+
+  // One row per page load; the comment says which site the visitor came from, if the browser tells us
+  logEvent('visit', 'page', document.referrer ? 'from ' + document.referrer.split('/')[2] : '-');
   // Printing shows every section, even ones that are folded on screen
   window.addEventListener('beforeprint', function () { setAll('details.sec', true); });
   // A jump link unfolds its section before scrolling to it
