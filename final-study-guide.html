@@ -7,94 +7,167 @@
 <style>
   @page {
     size: Letter;
-    margin: 0.8in 0.9in 0.85in 0.9in;
+    margin: 0.75in 0.8in 0.8in 0.8in;
     @bottom-center { content: counter(page); font-size: 9pt; color: #666; }
   }
   * { box-sizing: border-box; }
+
+  /* One colour per topic: accent (bright), dark (text), tint (card), line (borders) */
+  :root       { --accent: #6a3fd6; --dark: #46248f; --tint: #f1eaff; --line: #d3c0f8; }
+  .sec-across { --accent: #c2257a; --dark: #8a1556; --tint: #ffe8f3; --line: #f5b5d5; }
+  .sec-search { --accent: #1a66d6; --dark: #114691; --tint: #e5f0ff; --line: #b2cffb; }
+  .sec-csp    { --accent: #12833f; --dark: #0b5c2c; --tint: #e0f7e9; --line: #a3e0bb; }
+  .sec-adv    { --accent: #d23a20; --dark: #962713; --tint: #ffeae5; --line: #f8bdb0; }
+  .sec-mdp    { --accent: #7a45e0; --dark: #50279f; --tint: #f1eaff; --line: #d3c0f8; }
+  .sec-rl     { --accent: #b55c00; --dark: #7e4000; --tint: #fff0d9; --line: #f4cf95; }
+  .sec-logic  { --accent: #0a7d88; --dark: #06565e; --tint: #dbf5f7; --line: #9fdde3; }
+
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 10.5pt;
     line-height: 1.38;
-    color: #1b1b1b;
+    color: #1d1d28;
     margin: 0;
     orphans: 2; widows: 2;
   }
+  .hero { margin: 0 0 10pt 0; }
   h1 { font-size: 21pt; margin: 0 0 2pt 0; letter-spacing: -0.2pt; }
-  .sub { color: #555; font-size: 11pt; margin: 0 0 12pt 0; }
+  .sub { color: #555; font-size: 11pt; margin: 0; }
   .intro { margin: 0 0 6pt 0; }
-  h2 {
-    font-size: 14.5pt;
-    margin: 20pt 0 6pt 0;
-    padding-bottom: 3pt;
-    border-bottom: 1.5pt solid #1f4e79;
-    color: #1f4e79;
+
+  /* Topic cards (foldable) */
+  details.sec {
+    background: var(--tint);
+    border: 1pt solid var(--line);
+    border-left: 5pt solid var(--accent);
+    border-radius: 8pt;
+    padding: 2pt 12pt 10pt 12pt;
+    margin: 12pt 0;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  details.sec:not([open]) { padding-bottom: 2pt; }
+  details.sec > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex; align-items: center; gap: 7pt;
+    padding: 6pt 0 5pt 0;
     break-after: avoid;
   }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::before {
+    content: "▾";
+    color: var(--accent);
+    font-size: 13pt; line-height: 1; width: 11pt;
+  }
+  details.sec:not([open]) > summary::before { content: "▸"; }
+  h2 { font-size: 14.5pt; margin: 0; color: var(--dark); }
+
   h3 {
     font-size: 9.5pt;
     text-transform: uppercase;
     letter-spacing: 0.7pt;
-    color: #555;
-    margin: 10pt 0 3pt 0;
+    color: var(--dark);
+    margin: 6pt 0 3pt 0;
     break-after: avoid;
   }
-  h4 { font-size: 10.5pt; margin: 7pt 0 2pt 0; break-after: avoid; }
+  h4 {
+    display: block; width: fit-content;
+    font-size: 9.5pt;
+    color: #fff; background: var(--accent);
+    padding: 1pt 9pt; border-radius: 10pt;
+    margin: 8pt 0 3pt 0;
+    break-after: avoid;
+  }
   ul { margin: 0 0 2pt 0; padding-left: 16pt; }
   li { margin: 1.5pt 0; break-inside: avoid; }
+  li::marker { color: var(--accent); }
   ul ul { margin-top: 1pt; }
   .outcomes {
-    border-left: 3pt solid #1f4e79;
-    background: #f3f6fa;
-    padding: 4pt 10pt 7pt 11pt;
-    margin-top: 4pt;
+    background: #fff;
+    border: 1pt solid var(--line);
+    border-left: 3pt solid var(--accent);
+    border-radius: 6pt;
+    padding: 2pt 10pt 7pt 11pt;
+    margin-top: 7pt;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
-  .outcomes h4 { color: #1f4e79; }
-  .label { font-weight: 600; margin: 6pt 0 1pt 0; break-after: avoid; }
+  .label { font-weight: 600; margin: 6pt 0 1pt 0; color: var(--dark); break-after: avoid; }
   sup { font-size: 0.72em; line-height: 0; }
 
 
   .note {
-    border-left: 3pt solid #c9a400;
-    background: #fff8dc;
+    border-left: 3pt solid #e0a800;
+    background: #fff6c9;
+    border-radius: 4pt;
     padding: 4pt 9pt;
-    margin: 4pt 0 8pt 0;
+    margin: 2pt 0 8pt 0;
     font-weight: 600;
   }
 
   /* Practice questions: on screen only */
   .toolbar button {
-    font: inherit; font-size: 10pt;
-    padding: 4px 10px; margin: 0 6px 6px 0;
-    border: 1px solid #1f4e79; border-radius: 4px;
-    background: #fff; color: #1f4e79; cursor: pointer;
+    font: inherit; font-size: 10pt; font-weight: 600;
+    padding: 5px 13px; margin: 0 6px 6px 0;
+    border: 1.5px solid #7a45e0; border-radius: 999px;
+    background: #fff; color: #50279f; cursor: pointer;
   }
-  .toolbar button:hover { background: #e8eef5; }
+  .toolbar button:hover { background: #7a45e0; color: #fff; }
+  .chips { margin: 10px 0 2px 0; }
+  .chips a {
+    display: inline-block;
+    background: var(--accent); color: #fff;
+    font-size: 10pt; font-weight: 600; text-decoration: none;
+    padding: 4px 13px; margin: 0 5px 6px 0; border-radius: 999px;
+  }
+  .chips a:hover { background: var(--dark); }
   details.o > summary { cursor: pointer; }
-  .qq { margin: 5pt 0 2pt 14pt; font-weight: 600; }
+  details.o > summary::marker { color: var(--accent); }
+  .qq { margin: 5pt 0 2pt 14pt; font-weight: 600; color: var(--dark); }
   details.aa { margin: 0 0 6pt 14pt; }
-  details.aa > summary { cursor: pointer; color: #1f4e79; font-size: 9.5pt; }
+  details.aa > summary { cursor: pointer; color: var(--accent); font-size: 9.5pt; font-weight: 600; }
   details.aa > p {
     margin: 3pt 0 0 0; padding: 5pt 8pt;
-    background: #fff; border: 1px solid #c9d3df; border-radius: 3px;
+    background: var(--tint); border: 1px solid var(--line); border-radius: 5px;
   }
+  .across details.aa > p { background: #fff; }
 
   @media screen {
-    body { max-width: 860px; margin: 0 auto; padding: 28px 22px 60px; font-size: 16px; }
+    html { scroll-behavior: smooth; }
+    body { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; font-size: 16px; background: #fbfbfe; }
+    .hero {
+      background: linear-gradient(115deg, #1a66d6 0%, #7a45e0 38%, #c2257a 68%, #e8590c 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 26px 20px;
+      margin-bottom: 14px;
+    }
+    .hero .sub { color: rgba(255, 255, 255, 0.92); }
     .toolbar {
       position: sticky; top: 0; z-index: 2;
-      background: #fff; padding: 8px 0 2px; border-bottom: 1px solid #d5dbe3; margin-bottom: 10px;
+      background: rgba(251, 251, 254, 0.96);
+      padding: 8px 0 2px; margin-bottom: 6px;
     }
+    details.sec { box-shadow: 0 1px 4px rgba(30, 30, 80, 0.07); scroll-margin-top: 110px; }
     .outcomes li { list-style: none; margin-left: -14pt; }
     .across li.has-q { list-style: none; margin-left: -14pt; }
   }
   /* Narrow screens: the button bar scrolls away with the page so it does not cover the text */
   @media screen and (max-width: 640px) {
     .toolbar { position: static; }
-    .toolbar button { font-size: 9pt; padding: 3px 7px; margin: 0 4px 5px 0; }
+    .toolbar button { font-size: 9pt; padding: 3px 9px; margin: 0 4px 5px 0; }
+    .chips a { font-size: 9pt; padding: 3px 10px; }
+    details.sec { padding-left: 9pt; padding-right: 9pt; scroll-margin-top: 10px; }
+    .hero { padding: 16px 18px; }
   }
   @media print {
     .toolbar, .screen-only { display: none !important; }
+    .hero {
+      padding-bottom: 6pt;
+      border-bottom: 3pt solid #7a45e0;
+      border-image: linear-gradient(90deg, #1a66d6, #7a45e0, #c2257a, #e8590c) 1;
+    }
+    details.sec > summary { cursor: default; }
+    details.sec > summary::before { content: none; }
     details.o > summary { display: inline; list-style: none; cursor: default; }
     details.o > summary::-webkit-details-marker { display: none; }
     details.o > :not(summary) { display: none !important; }
@@ -103,22 +176,36 @@
 </head>
 <body>
 
+<header class="hero">
 <h1>CSE 140 Final Exam Study Guide</h1>
 <p class="sub">Topics and what you should be able to do with them</p>
+</header>
 
-<p class="intro">Each section lists the topics first. The shaded box under them says what you should
+<p class="intro">Each section has its own colour and lists the topics first. The white box under them says what you should
 <strong>know</strong>, what you should be able to <strong>calculate</strong> by hand, and what you should be able to
 <strong>reason about</strong>.</p>
-<p class="intro screen-only">Click any line in a shaded box to open a practice question, then click <em>Answer</em> to check yourself. The questions are examples, not a complete list of what can be asked.</p>
+<p class="intro screen-only">Click a section title to fold or unfold it. Click any line in a white box to open a practice question, then click <em>Answer</em> to check yourself. The questions are examples, not a complete list of what can be asked.</p>
 
+<nav class="chips screen-only" aria-label="Jump to a section">
+  <a class="sec-across" href="#across">All topics</a>
+  <a class="sec-search" href="#search">Search</a>
+  <a class="sec-csp" href="#csp">CSP</a>
+  <a class="sec-adv" href="#adversarial">Adversarial</a>
+  <a class="sec-mdp" href="#mdp">MDP</a>
+  <a class="sec-rl" href="#rl">RL</a>
+  <a class="sec-logic" href="#logic">Logic</a>
+</nav>
 <div class="toolbar">
+  <button type="button" onclick="setAll('details.sec', false)">Fold all sections</button>
+  <button type="button" onclick="setAll('details.sec', true)">Unfold all sections</button>
   <button type="button" onclick="setAll('details.o', true)">Open all questions</button>
   <button type="button" onclick="setAll('details.o', false); setAll('details.aa', false)">Close all questions</button>
   <button type="button" onclick="setAll('details.o', true); setAll('details.aa', true)">Show all answers</button>
   <button type="button" onclick="setAll('details.aa', false)">Hide all answers</button>
 </div>
 
-<h2>Across all topics</h2>
+<details class="sec sec-across" id="across" open>
+<summary><h2>Across all topics</h2></summary>
 <ul class="across">
   <li class="has-q"><details class="o"><summary>For a described scenario: say which type of AI problem it is and why, say what must be specified to formulate it, name a suitable algorithm, and name techniques that make it faster</summary>
     <p class="qq">A robot vacuum must clean every room of a known floor plan using as little battery as possible. Nothing else moves. What type of problem is this, what must be specified, which algorithm fits, and how can it be made faster?</p>
@@ -127,8 +214,11 @@
   <li>The programming assignments. For the PA4 tournament, be ready to describe one offensive and one defensive behaviour your team added, say which staff agents your team beat (or why it did not), and explain your own contribution</li>
 </ul>
 
+</details>
+
 <!-- ============================== SEARCH ============================== -->
-<h2>Search</h2>
+<details class="sec sec-search" id="search" open>
+<summary><h2>Search</h2></summary>
 <h3>Topics</h3>
 <ul>
   <li>What completeness and optimality mean</li>
@@ -230,8 +320,11 @@
   </ul>
 </div>
 
+</details>
+
 <!-- ============================== CSP ============================== -->
-<h2>Constraint Satisfaction Problems (CSP)</h2>
+<details class="sec sec-csp" id="csp" open>
+<summary><h2>Constraint Satisfaction Problems (CSP)</h2></summary>
 <h3>Topics</h3>
 <ul>
   <li>Formulating a CSP (what the variables, domains and constraints are)</li>
@@ -318,8 +411,11 @@
   </ul>
 </div>
 
+</details>
+
 <!-- ============================== ADVERSARIAL ============================== -->
-<h2>Adversarial Search</h2>
+<details class="sec sec-adv" id="adversarial" open>
+<summary><h2>Adversarial Search</h2></summary>
 <h3>Topics</h3>
 <ul>
   <li>Minimax algorithm
@@ -397,8 +493,11 @@
   </ul>
 </div>
 
+</details>
+
 <!-- ============================== MDP ============================== -->
-<h2>Markov Decision Processes (MDP)</h2>
+<details class="sec sec-mdp" id="mdp" open>
+<summary><h2>Markov Decision Processes (MDP)</h2></summary>
 <h3>Topics</h3>
 <ul>
   <li>What an MDP is and what we are trying to solve</li>
@@ -519,8 +618,11 @@
   </ul>
 </div>
 
+</details>
+
 <!-- ============================== RL ============================== -->
-<h2>Reinforcement Learning (RL)</h2>
+<details class="sec sec-rl" id="rl" open>
+<summary><h2>Reinforcement Learning (RL)</h2></summary>
 <h3>Topics</h3>
 <ul>
   <li>Why we can no longer solve the MDP directly</li>
@@ -616,8 +718,11 @@
   </ul>
 </div>
 
+</details>
+
 <!-- ============================== LOGIC ============================== -->
-<h2>Logic</h2>
+<details class="sec sec-logic" id="logic" open>
+<summary><h2>Logic</h2></summary>
 <p class="note">You will not be asked to convert sentences to CNF on the final.</p>
 <h3>Topics</h3>
 <p class="label">Knowledge representation and reasoning</p>
@@ -849,10 +954,21 @@
   </ul>
 </div>
 
+</details>
+
 <script>
   function setAll(selector, open) {
     document.querySelectorAll(selector).forEach(function (d) { d.open = open; });
   }
+  // Printing shows every section, even ones that are folded on screen
+  window.addEventListener('beforeprint', function () { setAll('details.sec', true); });
+  // A jump link unfolds its section before scrolling to it
+  document.querySelectorAll('.chips a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) { t.open = true; }
+    });
+  });
 </script>
 </body>
 </html>
