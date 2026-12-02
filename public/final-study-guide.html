@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE 140 Final Exam Study Guide</title>
+<style>
+  @page {
+    size: Letter;
+    margin: 0.8in 0.9in 0.85in 0.9in;
+    @bottom-center { content: counter(page); font-size: 9pt; color: #666; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    color: #1b1b1b;
+    margin: 0;
+    orphans: 2; widows: 2;
+  }
+  h1 { font-size: 21pt; margin: 0 0 2pt 0; letter-spacing: -0.2pt; }
+  .sub { color: #555; font-size: 11pt; margin: 0 0 12pt 0; }
+  .intro { margin: 0 0 6pt 0; }
+  h2 {
+    font-size: 14.5pt;
+    margin: 20pt 0 6pt 0;
+    padding-bottom: 3pt;
+    border-bottom: 1.5pt solid #1f4e79;
+    color: #1f4e79;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.7pt;
+    color: #555;
+    margin: 10pt 0 3pt 0;
+    break-after: avoid;
+  }
+  h4 { font-size: 10.5pt; margin: 7pt 0 2pt 0; break-after: avoid; }
+  ul { margin: 0 0 2pt 0; padding-left: 16pt; }
+  li { margin: 1.5pt 0; break-inside: avoid; }
+  ul ul { margin-top: 1pt; }
+  .outcomes {
+    border-left: 3pt solid #1f4e79;
+    background: #f3f6fa;
+    padding: 4pt 10pt 7pt 11pt;
+    margin-top: 4pt;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .outcomes h4 { color: #1f4e79; }
+  .label { font-weight: 600; margin: 6pt 0 1pt 0; break-after: avoid; }
+  sup { font-size: 0.72em; line-height: 0; }
+
+
+  /* Practice questions: on screen only */
+  .toolbar button {
+    font: inherit; font-size: 10pt;
+    padding: 4px 10px; margin: 0 6px 6px 0;
+    border: 1px solid #1f4e79; border-radius: 4px;
+    background: #fff; color: #1f4e79; cursor: pointer;
+  }
+  .toolbar button:hover { background: #e8eef5; }
+  details.o > summary { cursor: pointer; }
+  .qq { margin: 5pt 0 2pt 14pt; font-weight: 600; }
+  details.aa { margin: 0 0 6pt 14pt; }
+  details.aa > summary { cursor: pointer; color: #1f4e79; font-size: 9.5pt; }
+  details.aa > p {
+    margin: 3pt 0 0 0; padding: 5pt 8pt;
+    background: #fff; border: 1px solid #c9d3df; border-radius: 3px;
+  }
+
+  @media screen {
+    body { max-width: 860px; margin: 0 auto; padding: 28px 22px 60px; font-size: 16px; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 2;
+      background: #fff; padding: 8px 0 2px; border-bottom: 1px solid #d5dbe3; margin-bottom: 10px;
+    }
+    .outcomes li { list-style: none; margin-left: -14pt; }
+    .across li.has-q { list-style: none; margin-left: -14pt; }
+  }
+  /* Narrow screens: the button bar scrolls away with the page so it does not cover the text */
+  @media screen and (max-width: 640px) {
+    .toolbar { position: static; }
+    .toolbar button { font-size: 9pt; padding: 3px 7px; margin: 0 4px 5px 0; }
+  }
+  @media print {
+    .toolbar, .screen-only { display: none !important; }
+    details.o > summary { display: inline; list-style: none; cursor: default; }
+    details.o > summary::-webkit-details-marker { display: none; }
+    details.o > :not(summary) { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<h1>CSE 140 Final Exam Study Guide</h1>
+<p class="sub">Topics and what you should be able to do with them</p>
+
+<p class="intro">Each section lists the topics first. The shaded box under them says what you should
+<strong>know</strong>, what you should be able to <strong>calculate</strong> by hand, and what you should be able to
+<strong>reason about</strong>.</p>
+<p class="intro screen-only">Click any line in a shaded box to open a practice question, then click <em>Answer</em> to check yourself. The questions are examples, not a complete list of what can be asked.</p>
+
+<div class="toolbar">
+  <button type="button" onclick="setAll('details.o', true)">Open all questions</button>
+  <button type="button" onclick="setAll('details.o', false); setAll('details.aa', false)">Close all questions</button>
+  <button type="button" onclick="setAll('details.o', true); setAll('details.aa', true)">Show all answers</button>
+  <button type="button" onclick="setAll('details.aa', false)">Hide all answers</button>
+</div>
+
+<h2>Across all topics</h2>
+<ul class="across">
+  <li class="has-q"><details class="o"><summary>For a described scenario: say which type of AI problem it is and why, say what must be specified to formulate it, name a suitable algorithm, and name techniques that make it faster</summary>
+    <p class="qq">A robot vacuum must clean every room of a known floor plan using as little battery as possible. Nothing else moves. What type of problem is this, what must be specified, which algorithm fits, and how can it be made faster?</p>
+    <details class="aa"><summary>Answer</summary><p>A search problem: one agent, a known and deterministic world, and a cost to minimize. Specify the states (robot position plus which rooms are clean), the actions (moves), the goal test (all rooms clean) and the cost of each action (battery used). A* search fits. An admissible, consistent heuristic and graph search make it faster.</p></details>
+  </details></li>
+  <li>The programming assignments. For the PA4 tournament, be ready to describe one offensive and one defensive behaviour your team added, say which staff agents your team beat (or why it did not), and explain your own contribution</li>
+</ul>
+
+<!-- ============================== SEARCH ============================== -->
+<h2>Search</h2>
+<h3>Topics</h3>
+<ul>
+  <li>What completeness and optimality mean</li>
+  <li>Analyzing the completeness and optimality of different search algorithms</li>
+  <li>Tree search vs. graph search</li>
+  <li>Formulating a search problem</li>
+  <li>Time and space complexity of different search algorithms (roughly, i.e., linear or exponential)</li>
+  <li>DFS vs. BFS and their pros and cons</li>
+  <li>Uniform-cost search (UCS)</li>
+  <li>Depth-limited search</li>
+  <li>Iterative deepening and why it is useful</li>
+  <li>Heuristic search (runtime, memory usage, completeness and optimality)
+    <ul>
+      <li>Greedy best-first search</li>
+      <li>A*</li>
+      <li>Admissible heuristics</li>
+      <li>Consistent heuristics</li>
+      <li>Checking whether a heuristic is consistent, and what can go wrong in A* graph search when it is not</li>
+    </ul>
+  </li>
+</ul>
+<div class="outcomes">
+  <h4>Know</h4>
+  <ul>
+    <li><details class="o"><summary>Define completeness and optimality, and state which of DFS, BFS, UCS, depth-limited search, iterative deepening, greedy and A* have each property</summary>
+      <p class="qq">What do "complete" and "optimal" mean, and which of these algorithms are optimal?</p>
+      <details class="aa"><summary>Answer</summary><p>Complete: the algorithm finds a solution whenever one exists. Optimal: the solution it finds has the lowest cost. UCS is optimal. BFS and iterative deepening are optimal when every step costs the same. A* is optimal with an admissible heuristic in tree search and a consistent one in graph search. DFS, depth-limited search and greedy search are not optimal.</p></details>
+    </details></li>
+    <li><details class="o"><summary>List what a search problem specifies: states, actions, how each action changes the state, goal test, step and path cost</summary>
+      <p class="qq">For the 8-puzzle, what are the states, actions, goal test and cost?</p>
+      <details class="aa"><summary>Answer</summary><p>State: the arrangement of the tiles. Actions: slide the blank up, down, left or right. Each action produces the arrangement with the blank moved. Goal test: the tiles are in the goal arrangement. Cost: 1 per move.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Define admissible and consistent heuristics</summary>
+      <p class="qq">State both definitions.</p>
+      <details class="aa"><summary>Answer</summary><p>Admissible: for every node n, h(n) is no larger than the true cheapest cost from n to a goal. Consistent: for every edge from n to n′, h(n) ≤ cost(n, n′) + h(n′).</p></details>
+    </details></li>
+    <li><details class="o"><summary>State what each algorithm takes from the fringe next: DFS the deepest node, BFS the shallowest, UCS the lowest path cost g(n), greedy the lowest h(n), A* the lowest g(n) + h(n)</summary>
+      <p class="qq">The fringe holds A (g = 3, h = 4), B (g = 5, h = 1) and C (g = 2, h = 6). Which node does UCS expand next? Greedy? A*?</p>
+      <details class="aa"><summary>Answer</summary><p>UCS: C, the lowest g. Greedy: B, the lowest h. A*: B, because f is 7 for A, 6 for B and 8 for C.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State roughly how the time and memory of each algorithm grow (linear or exponential)</summary>
+      <p class="qq">Which needs less memory, DFS or BFS, and roughly how does each grow?</p>
+      <details class="aa"><summary>Answer</summary><p>DFS. Its memory grows linearly with the depth, because it keeps only the current path and its siblings. BFS memory grows exponentially with the depth of the solution, because it keeps a whole level. In the worst case the running time of both is exponential.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what depth-limited search does and why it can miss a solution</summary>
+      <p class="qq">The only solution is at depth 5 and the depth limit is 3. What happens?</p>
+      <details class="aa"><summary>Answer</summary><p>Depth-limited search is DFS that never goes below the limit, so it reports no solution. That is why it is not complete.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what the closed (visited) set is and which kind of search uses it</summary>
+      <p class="qq">What does the closed set hold, and does tree search or graph search use it?</p>
+      <details class="aa"><summary>Answer</summary><p>It holds the states that have already been expanded. Graph search uses it so that no state is expanded twice. Tree search has no closed set.</p></details>
+    </details></li>
+  </ul>
+  <h4>Calculate</h4>
+  <ul>
+    <li><details class="o"><summary>Trace A* on a small graph with a fringe table, using f(n) = g(n) + h(n) and a given tie-breaking rule, as tree search and as graph search</summary>
+      <p class="qq">Edges and costs: S→A 1, S→B 4, A→B 2, A→G 6, B→G 2. Heuristic: h(S) = 5, h(A) = 4, h(B) = 2, h(G) = 0. Run A* tree search from S. Which path is returned, and at what cost?</p>
+      <details class="aa"><summary>Answer</summary><p>Expand S: fringe is S→A (f = 5), S→B (f = 6). Expand S→A: fringe is S→A→B (f = 5), S→B (6), S→A→G (7). Expand S→A→B: fringe is S→A→B→G (f = 5), S→B (6), S→A→G (7). S→A→B→G is taken out next and is the goal. Path S→A→B→G, cost 5.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Trace DFS, BFS, UCS and greedy search on a small graph, giving the order in which nodes are expanded</summary>
+      <p class="qq">Same graph: S→A 1, S→B 4, A→B 2, A→G 6, B→G 2. With ties broken alphabetically, which path does BFS return, and which does UCS return?</p>
+      <details class="aa"><summary>Answer</summary><p>BFS returns S→A→G (cost 7): it is the first path with two edges to reach G. UCS returns S→A→B→G (cost 5), the cheapest path, even though it has more edges.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Check whether a given heuristic is admissible and whether it is consistent on a given graph</summary>
+      <p class="qq">An edge A→B costs 1, with h(A) = 5 and h(B) = 2. Is the heuristic consistent on this edge?</p>
+      <details class="aa"><summary>Answer</summary><p>No. Consistency needs h(A) ≤ cost(A, B) + h(B), and 5 is greater than 1 + 2 = 3.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Write the states, actions, goal test and costs for a described problem</summary>
+      <p class="qq">Pacman must eat every food dot in a maze in as few moves as possible. There are no ghosts. Write the formulation.</p>
+      <details class="aa"><summary>Answer</summary><p>State: Pacman's position plus which dots remain. Actions: the legal moves north, south, east and west. Goal test: no dots remain. Cost: 1 per move.</p></details>
+    </details></li>
+  </ul>
+  <h4>Reason about</h4>
+  <ul>
+    <li><details class="o"><summary>Compare DFS and BFS on time, memory, completeness and optimality, and explain why iterative deepening combines their strengths</summary>
+      <p class="qq">How does iterative deepening get the guarantees of BFS with the memory of DFS?</p>
+      <details class="aa"><summary>Answer</summary><p>It runs depth-limited DFS with limit 0, then 1, then 2, and so on. Each run uses only linear memory. Because shallower levels are finished first, it finds the shallowest solution, as BFS does. Repeating the shallow levels costs little, because most nodes are on the deepest level.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain what graph search saves compared with tree search and what it costs</summary>
+      <p class="qq">What is gained and what is paid?</p>
+      <details class="aa"><summary>Answer</summary><p>Gained: a state reached by several paths is expanded only once, which can remove an exponential amount of repeated work. Paid: memory for the closed set.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why A* tree search needs an admissible heuristic to be optimal, and why A* graph search needs a consistent one</summary>
+      <p class="qq">How can A* graph search return a non-optimal path when the heuristic is admissible but not consistent?</p>
+      <details class="aa"><summary>Answer</summary><p>A node can be expanded first by way of a more expensive path. When the cheaper path reaches that node later, it is discarded because the node is already closed. With a consistent heuristic, the first time a node is expanded is always by way of its cheapest path.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain how a good heuristic makes the search finish faster</summary>
+      <p class="qq">Why does a heuristic closer to the true cost mean less work?</p>
+      <details class="aa"><summary>Answer</summary><p>A* expands nodes whose f value is below the optimal cost. The closer h is to the true remaining cost, the fewer nodes look promising, so fewer are expanded. With h = 0 everywhere, A* behaves like UCS.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why a given algorithm is or is not complete, and is or is not optimal (for example, why DFS can return a longer path, and when BFS is optimal)</summary>
+      <p class="qq">Why can DFS return a path that is not the cheapest, and when is BFS optimal?</p>
+      <details class="aa"><summary>Answer</summary><p>DFS returns the first goal it meets along the deepest branch, whatever that path costs. BFS finds the goal with the fewest steps, which is the cheapest only when every step costs the same.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why greedy best-first search is not optimal</summary>
+      <p class="qq">What does greedy search ignore?</p>
+      <details class="aa"><summary>Answer</summary><p>It ignores g(n), the cost already paid. It follows whatever looks closest to the goal, even if reaching that node was expensive.</p></details>
+    </details></li>
+  </ul>
+</div>
+
+<!-- ============================== CSP ============================== -->
+<h2>Constraint Satisfaction Problems (CSP)</h2>
+<h3>Topics</h3>
+<ul>
+  <li>Formulating a CSP (what the variables, domains and constraints are)</li>
+  <li>Backtracking algorithm</li>
+  <li>CSP heuristics (MRV, degree heuristic, LCV): where they are used in the backtracking algorithm and how they help</li>
+  <li>Forward checking and where it is used</li>
+  <li>Arc consistency
+    <ul>
+      <li>What it means for an arc to be consistent, and why the arc's direction matters</li>
+      <li>Making an arc consistent</li>
+      <li>How it differs from forward checking</li>
+    </ul>
+  </li>
+</ul>
+<div class="outcomes">
+  <h4>Know</h4>
+  <ul>
+    <li><details class="o"><summary>State what the variables, domains and constraints of a CSP are, and what counts as a solution</summary>
+      <p class="qq">For colouring a map so that neighbouring regions differ, what are the variables, domains, constraints and a solution?</p>
+      <details class="aa"><summary>Answer</summary><p>Variables: the regions. Domains: the available colours. Constraints: two neighbouring regions must have different colours. Solution: a colour for every region that satisfies every constraint.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Describe how backtracking search works, and where MRV, the degree heuristic, LCV, forward checking and arc consistency fit into it</summary>
+      <p class="qq">At which point of backtracking search is each of MRV, LCV and forward checking applied?</p>
+      <details class="aa"><summary>Answer</summary><p>MRV chooses which unassigned variable to assign next (the degree heuristic breaks ties). LCV chooses the order in which to try that variable's values. Forward checking and arc consistency run after each assignment and remove values from the domains of the unassigned variables.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State what it means for an arc X → Y to be consistent: every value left in X's domain has at least one value in Y's domain that satisfies the constraint between them</summary>
+      <p class="qq">X has domain {1, 2, 3}, Y has domain {1, 2}, and the constraint is X &lt; Y. Is the arc X → Y consistent?</p>
+      <details class="aa"><summary>Answer</summary><p>No. X = 1 is supported by Y = 2, but X = 2 and X = 3 have no value of Y that is larger.</p></details>
+    </details></li>
+  </ul>
+  <h4>Calculate</h4>
+  <ul>
+    <li><details class="o"><summary>Write the variables, domains and constraints for a described scenario</summary>
+      <p class="qq">Three exams A, B and C must each go into one of slots 1, 2, 3. A and B share students, and C must come after A. Write the CSP.</p>
+      <details class="aa"><summary>Answer</summary><p>Variables: A, B, C. Domains: {1, 2, 3} for each. Constraints: A ≠ B, and C &gt; A.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Recognize whether a given arc is consistent</summary>
+      <p class="qq">X has domain {1, 2}, Y has domain {2, 3}, constraint X &lt; Y. Is X → Y consistent? Is Y → X?</p>
+      <details class="aa"><summary>Answer</summary><p>Both are. X = 1 and X = 2 each have a larger value of Y. Y = 2 and Y = 3 each have a smaller value of X.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Make an arc X → Y consistent: say which values are removed, and that they are removed from X's domain only</summary>
+      <p class="qq">X and Y both have domain {1, 2, 3}, with X &lt; Y. Make X → Y consistent.</p>
+      <details class="aa"><summary>Answer</summary><p>Remove 3 from X, because no value of Y is larger than 3. X becomes {1, 2}. Y is unchanged.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Do what the question asks: make only the named arc(s) consistent, in the stated direction, or check both directions to decide whether all current values are arc consistent</summary>
+      <p class="qq">Continue the previous example (X = {1, 2}, Y = {1, 2, 3}, X &lt; Y). Now also make Y → X consistent. What are the domains after both directions?</p>
+      <details class="aa"><summary>Answer</summary><p>Remove 1 from Y, because no value of X is smaller than 1. The domains are X = {1, 2} and Y = {2, 3}, and every remaining value now has support in both directions.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Choose the value for a variable using LCV</summary>
+      <p class="qq">X has domain {1, 2, 3}. Its neighbours Y and Z both have domain {1, 2}. The constraints are X ≠ Y and X ≠ Z. Which value does LCV try first for X?</p>
+      <details class="aa"><summary>Answer</summary><p>3. Choosing 1 or 2 removes a value from both Y and Z (two values ruled out). Choosing 3 rules out nothing.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Choose the next variable using MRV</summary>
+      <p class="qq">The unassigned variables are A with domain {1, 2, 3}, B with domain {2} and C with domain {1, 3}. Which does MRV pick?</p>
+      <details class="aa"><summary>Answer</summary><p>B, because it has the fewest values left.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Apply forward checking after an assignment and give the resulting domains</summary>
+      <p class="qq">Regions P, Q and R all border each other and all start with {red, green, blue}. P is assigned red. What does forward checking leave?</p>
+      <details class="aa"><summary>Answer</summary><p>Q = {green, blue} and R = {green, blue}. Forward checking removes red from the neighbours of P. It does not go on to compare Q with R.</p></details>
+    </details></li>
+  </ul>
+  <h4>Reason about</h4>
+  <ul>
+    <li><details class="o"><summary>Explain why a scenario is a CSP and not a search problem (any assignment that satisfies the constraints will do; there is no path or cost)</summary>
+      <p class="qq">Why is placing exams into time slots a CSP and not a path-finding search?</p>
+      <details class="aa"><summary>Answer</summary><p>Only the final assignment matters. The order in which slots are assigned does not, and there is no cost to minimize. Any assignment that satisfies all the constraints is a solution.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why we pick the most constrained variable but the least constraining value</summary>
+      <p class="qq">Why opposite strategies for variables and values?</p>
+      <details class="aa"><summary>Answer</summary><p>Every variable has to be assigned eventually, so we take the hardest one first and fail early if failure is coming. We need only one value that works, so we try the one that leaves the most options for the other variables.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why the direction of an arc matters: X → Y and Y → X are different checks, and an arc can be consistent in one direction but not in the other</summary>
+      <p class="qq">X has domain {1, 2, 3}, Y has domain {3}, constraint X &lt; Y. Compare X → Y with Y → X.</p>
+      <details class="aa"><summary>Answer</summary><p>X → Y is not consistent: X = 3 has no larger value of Y. Y → X is consistent: Y = 3 is supported by X = 1. The same pair of variables gives different answers in the two directions.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compare forward checking with arc consistency: what each detects and what each costs</summary>
+      <p class="qq">What does arc consistency catch that forward checking misses?</p>
+      <details class="aa"><summary>Answer</summary><p>Forward checking only compares unassigned variables with the variable that was just assigned. Arc consistency also compares unassigned variables with each other and keeps propagating, so it finds dead ends earlier. It does more work at every step.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain how filtering (forward checking, arc consistency) lets backtracking detect dead ends early</summary>
+      <p class="qq">How does removing values from domains save time?</p>
+      <details class="aa"><summary>Answer</summary><p>If a domain becomes empty, the current partial assignment cannot be completed, so the search backtracks at once and does not explore everything beneath it.</p></details>
+    </details></li>
+  </ul>
+</div>
+
+<!-- ============================== ADVERSARIAL ============================== -->
+<h2>Adversarial Search</h2>
+<h3>Topics</h3>
+<ul>
+  <li>Minimax algorithm
+    <ul>
+      <li>Is it done using BFS or DFS?</li>
+      <li>How do we improve its efficiency?</li>
+      <li>Minimax with several ghosts (one MIN layer per ghost)</li>
+    </ul>
+  </li>
+  <li>Alpha-beta pruning</li>
+  <li>Depth-limited minimax and evaluation functions (what they are and why we use them)</li>
+  <li>Expectimax search
+    <ul><li>When is it used?</li></ul>
+  </li>
+  <li>Expectiminimax search (trees with max, min and chance nodes)
+    <ul><li>When is it used?</li></ul>
+  </li>
+  <li>Whether alpha-beta pruning and depth limits still work when the tree has chance nodes, and why</li>
+</ul>
+<div class="outcomes">
+  <h4>Know</h4>
+  <ul>
+    <li><details class="o"><summary>State what minimax computes, what it assumes about the opponent, and that it explores the tree depth-first</summary>
+      <p class="qq">What does the minimax value of a state tell you?</p>
+      <details class="aa"><summary>Answer</summary><p>The best outcome MAX can guarantee from that state if MIN also plays its best move every time. It is computed depth-first, from the terminal states back up.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State what an evaluation function is and why a depth limit needs one</summary>
+      <p class="qq">What is an evaluation function for?</p>
+      <details class="aa"><summary>Answer</summary><p>It estimates how good a non-terminal state is. A depth-limited search stops before the game ends, so it needs an estimate in place of the true utility.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State when expectimax and expectiminimax are used</summary>
+      <p class="qq">When is each one the right model?</p>
+      <details class="aa"><summary>Answer</summary><p>Expectimax: when the other side acts randomly, so its nodes are chance nodes that average their children. Expectiminimax: when the game has both an opponent who plays its best and an element of chance, such as dice.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Name the two ways to make minimax faster: alpha-beta pruning, and a depth limit with an evaluation function</summary>
+      <p class="qq">What does each one do?</p>
+      <details class="aa"><summary>Answer</summary><p>Alpha-beta pruning skips branches that cannot change the decision at the root. A depth limit stops the search early and uses an evaluation function to estimate the states where it stopped.</p></details>
+    </details></li>
+  </ul>
+  <h4>Calculate</h4>
+  <ul>
+    <li><details class="o"><summary>Compute minimax values in a game tree, including trees whose root is a MIN node and trees with one MIN layer per ghost</summary>
+      <p class="qq">The root is MAX with two MIN children. The left child has leaves 3 and 8; the right child has leaves 2 and 9. What is the value of the root?</p>
+      <details class="aa"><summary>Answer</summary><p>The left MIN node is 3 and the right MIN node is 2, so the root is 3.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Run alpha-beta pruning left to right and say which leaves are evaluated and which are pruned</summary>
+      <p class="qq">Same tree (left leaves 3, 8; right leaves 2, 9), visited left to right. Which leaves are pruned?</p>
+      <details class="aa"><summary>Answer</summary><p>Only 9. After the left subtree, MAX is already sure of 3. At the right MIN node the first leaf is 2, so that node is worth at most 2 and MAX will not choose it. The leaf 9 is never looked at.</p></details>
+      <p class="qq">The root is a MIN node with two MAX children. Each MAX node has two MIN children, and each MIN node has two leaves. Left to right the leaves are A = 5, B = 9, C = 4, D = 7, E = 6, F = 8, G = 2, H = 1. Which leaves are pruned, and what is the value of the root?</p>
+      <details class="aa"><summary>Answer</summary><p>D, G and H are pruned, and the root is 5. A and B give the first MIN node 5, so the left MAX node is at least 5. C = 4 means the second MIN node is at most 4, which that MAX node will not choose, so D is skipped. The left MAX node is 5, so the root is at most 5. E and F give the third MIN node 6, so the right MAX node is at least 6, which the root will not choose. G and H are skipped.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compute expectimax and expectiminimax values from given probabilities</summary>
+      <p class="qq">Replace the two MIN nodes with chance nodes that choose the left leaf with probability 1/4 and the right leaf with probability 3/4. What is the root value now?</p>
+      <details class="aa"><summary>Answer</summary><p>Left chance node: 0.25 × 3 + 0.75 × 8 = 6.75. Right chance node: 0.25 × 2 + 0.75 × 9 = 7.25. The root, a MAX node, is 7.25.</p></details>
+    </details></li>
+  </ul>
+  <h4>Reason about</h4>
+  <ul>
+    <li><details class="o"><summary>Explain why searching a whole game tree is usually not practical</summary>
+      <p class="qq">Why can we not just run minimax to the end of the game?</p>
+      <details class="aa"><summary>Answer</summary><p>The number of nodes grows exponentially with the depth of the tree, and real games are far too deep.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why alpha-beta pruning returns the same answer as minimax</summary>
+      <p class="qq">Why is it safe to skip the pruned branches?</p>
+      <details class="aa"><summary>Answer</summary><p>A branch is pruned only when it is already certain that the player above will not choose it, because a better option has been found. Whatever values the skipped leaves have, the decision at the root is the same.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why alpha-beta pruning does not carry over directly to trees with chance nodes, while a depth limit with an evaluation function does</summary>
+      <p class="qq">Why can a chance node not be pruned the way a MIN node can?</p>
+      <details class="aa"><summary>Answer</summary><p>A chance node averages all of its children, so an unseen child could still raise or lower the average by any amount unless the leaf values are bounded. A depth limit works as before, because it only replaces a subtree with an estimate.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Choose between minimax, expectimax and expectiminimax for a described game (optimal opponent, random opponent, or both)</summary>
+      <p class="qq">You play a board game in which each player rolls a die before moving, and your opponent always makes its best move. Which algorithm fits?</p>
+      <details class="aa"><summary>Answer</summary><p>Expectiminimax. The tree has MAX nodes for you, MIN nodes for the opponent and chance nodes for the die rolls.</p></details>
+    </details></li>
+  </ul>
+</div>
+
+<!-- ============================== MDP ============================== -->
+<h2>Markov Decision Processes (MDP)</h2>
+<h3>Topics</h3>
+<ul>
+  <li>What an MDP is and what we are trying to solve</li>
+  <li>Formulating an MDP: states, actions, transitions, rewards</li>
+  <li>The Markov property and why it is important</li>
+  <li>Calculating the utility of a sequence of rewards (undiscounted vs. discounted)</li>
+  <li>What discounting is and why we use it</li>
+  <li>What V, V*, Q, Q* and V<sup>π</sup> are</li>
+  <li>Methods for solving an MDP
+    <ul>
+      <li>Bellman equations</li>
+      <li>What value iteration tries to solve</li>
+      <li>What policy iteration tries to solve</li>
+      <li>Policy iteration: what it starts with, policy evaluation, policy improvement, the stopping condition</li>
+      <li>Difference between value iteration and policy iteration, and their performance</li>
+      <li>Policy extraction</li>
+    </ul>
+  </li>
+</ul>
+<div class="outcomes">
+  <h4>Know</h4>
+  <ul>
+    <li><details class="o"><summary>List what an MDP specifies (states, actions, transitions, rewards, discount) and say what solving one produces</summary>
+      <p class="qq">What is the output of solving an MDP?</p>
+      <details class="aa"><summary>Answer</summary><p>An optimal policy: for every state, the action that gives the highest expected discounted reward.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State the Markov property</summary>
+      <p class="qq">What does it say?</p>
+      <details class="aa"><summary>Answer</summary><p>What happens next depends only on the current state and the action taken, not on how the agent got there.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what V*, Q*, V<sup>π</sup> and Q-values each represent</summary>
+      <p class="qq">What is the difference between V*(s) and V<sup>π</sup>(s)?</p>
+      <details class="aa"><summary>Answer</summary><p>V*(s) is the expected discounted reward from s when the agent acts optimally. V<sup>π</sup>(s) is the expected discounted reward from s when the agent follows the fixed policy π, which may not be optimal. A Q-value is the same idea for a state together with a first action.</p></details>
+      <p class="qq">What does Q*(s, a) represent, and how is it different from V*(s)?</p>
+      <details class="aa"><summary>Answer</summary><p>Q*(s, a) is the expected discounted reward from s when the agent takes action a first and acts optimally from then on. V*(s) also lets the agent choose the best first action; Q*(s, a) fixes the first action to a.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Describe the steps of value iteration and of policy iteration: what each starts with, what each computes, and when each stops</summary>
+      <p class="qq">Describe value iteration from start to stop.</p>
+      <details class="aa"><summary>Answer</summary><p>Start with a value of 0 for every state. Apply the Bellman update with the max to every state, again and again. Stop when the values no longer change by more than a small amount.</p></details>
+      <p class="qq">Describe policy iteration from start to stop.</p>
+      <details class="aa"><summary>Answer</summary><p>Start with any policy, for example a random one. Evaluate it: compute the value of every state under that policy. Improve it: in each state, choose the action with the best one-step lookahead on those values. Repeat both steps, and stop when an improvement step leaves the policy unchanged.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Recognize the two Bellman updates, with the max and for a fixed policy, and say which algorithm uses each</summary>
+      <p class="qq">An update has no max over actions and uses π(s) in place of a. Where is it used?</p>
+      <details class="aa"><summary>Answer</summary><p>In policy evaluation, the step of policy iteration that computes the values of the current policy. The update with the max is the one value iteration uses.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what policy evaluation computes, what policy improvement computes, and what policy extraction is</summary>
+      <p class="qq">What is policy extraction?</p>
+      <details class="aa"><summary>Answer</summary><p>Turning values into a policy: in each state, choose the action whose one-step lookahead (reward plus discounted value of where it leads) is highest. With Q-values it is simply the action with the highest Q-value.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State how V* and Q* are related: V*(s) is the largest Q*(s, a) over the actions available in s</summary>
+      <p class="qq">Q*(s, Left) = 4 and Q*(s, Right) = 7. What is V*(s)?</p>
+      <details class="aa"><summary>Answer</summary><p>7, the larger of the two.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Know that some sources attach rewards to transitions and others attach them to states. In our worksheets and exams, a reward shown on a state is received when the agent transitions into that state.</summary>
+      <p class="qq">In one of our worksheets a state G is labelled +10. When does the agent receive the 10?</p>
+      <details class="aa"><summary>Answer</summary><p>When it transitions into G.</p></details>
+    </details></li>
+    <li>When rewards are attached to states, read the question for when the agent receives them; it will say (for example, “the agent receives the reward shown on state s′ when entering s′”)</li>
+  </ul>
+  <h4>Calculate</h4>
+  <ul>
+    <li><details class="o"><summary>Write the states, actions, transitions and rewards for a described scenario</summary>
+      <p class="qq">A robot is in a corridor of four cells. It can move left or right. A move succeeds with probability 0.8; otherwise the robot stays where it is. Entering the rightmost cell gives +10 and ends the episode. Write the MDP.</p>
+      <details class="aa"><summary>Answer</summary><p>States: the four cells, with the rightmost one terminal. Actions: left, right. Transitions: the intended cell with probability 0.8, the same cell with probability 0.2. Rewards: +10 for entering the rightmost cell, 0 otherwise. A discount is also chosen.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compute the utility of a sequence of rewards with and without discounting</summary>
+      <p class="qq">The agent receives rewards 2, 4, 8 in that order. What is the utility with no discount, and with a discount of 0.5?</p>
+      <details class="aa"><summary>Answer</summary><p>No discount: 2 + 4 + 8 = 14. Discount 0.5: 2 + 0.5 × 4 + 0.25 × 8 = 6.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Identify the immediate reward R for a given transition, whether rewards are shown on transitions or on states</summary>
+      <p class="qq">State A is labelled +1 and state B is labelled +5, received on entering. The agent moves from A to B. What is the immediate reward?</p>
+      <details class="aa"><summary>Answer</summary><p>+5, the reward of the state being entered.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Apply one Bellman update to a state, with the max and for a fixed policy, given the transitions, rewards and current values</summary>
+      <p class="qq">From s, action a leads to s1 with probability 0.5 (reward 2) and to s2 with probability 0.5 (reward 0). Action b leads to s1 with probability 1 (reward 1). Currently V(s1) = 4 and V(s2) = 0, and the discount is 0.5. What is the new V(s) with the max? What is it for the fixed policy that chooses a?</p>
+      <details class="aa"><summary>Answer</summary><p>Action a: 0.5 × (2 + 0.5 × 4) + 0.5 × (0 + 0.5 × 0) = 2. Action b: 1 × (1 + 0.5 × 4) = 3. With the max, V(s) = 3. For the policy that chooses a, V(s) = 2.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Extract a policy from a table of values or Q-values</summary>
+      <p class="qq">In the previous question, which action does the extracted policy choose in s?</p>
+      <details class="aa"><summary>Answer</summary><p>Action b, because its one-step lookahead value (3) is higher than that of a (2).</p></details>
+    </details></li>
+  </ul>
+  <h4>Reason about</h4>
+  <ul>
+    <li><details class="o"><summary>Explain why we discount</summary>
+      <p class="qq">Give two reasons.</p>
+      <details class="aa"><summary>Answer</summary><p>Rewards received sooner are worth more than the same rewards later. Discounting also keeps the total finite when the agent can go on forever, which is what lets the values converge.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain how a discount near 0 or near 1 changes the agent's behaviour</summary>
+      <p class="qq">How does the agent act in each case?</p>
+      <details class="aa"><summary>Answer</summary><p>Near 0, the agent is short-sighted and goes for immediate rewards. Near 1, it is far-sighted and will accept a longer route to a larger reward.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Distinguish an immediate reward shown on a state from that state's value (utility): the reward is what the agent receives for one step, and the value is the expected total discounted reward from that state onward</summary>
+      <p class="qq">A state is labelled with a reward of +1, yet its value is 8.2. How can both be right?</p>
+      <details class="aa"><summary>Answer</summary><p>The +1 is received once, on entering the state. The 8.2 is the expected total of all discounted rewards the agent will collect from that state onward.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why the Bellman update has a max over actions, and what the resulting values mean with and without it</summary>
+      <p class="qq">Why a max over actions but an average over next states?</p>
+      <details class="aa"><summary>Answer</summary><p>The agent chooses the action, so it takes the best one. The environment chooses the next state, so the agent can only average over the possibilities. With the max, the values are those of acting optimally; without it, they are the values of the fixed policy.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compare V* with V<sup>π</sup>: V*(s) is at least as high as V<sup>π</sup>(s) for every policy π, and the two are equal when π is optimal</summary>
+      <p class="qq">For some state s, a policy π has V<sup>π</sup>(s) = 6. Can V*(s) be 4? Can it be 6?</p>
+      <details class="aa"><summary>Answer</summary><p>It cannot be 4. Acting optimally is never worse than following any particular policy, so V*(s) is at least 6. It can be 6, and it is exactly 6 when π is an optimal policy.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain which step of policy iteration uses the max over actions</summary>
+      <p class="qq">Is it evaluation or improvement, and why?</p>
+      <details class="aa"><summary>Answer</summary><p>Improvement. Evaluation follows the current policy, so the action is already decided. Improvement looks at every action in each state and keeps the best.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compare value iteration and policy iteration: number of iterations against cost per iteration</summary>
+      <p class="qq">Which one usually needs fewer iterations, and what does it pay for that?</p>
+      <details class="aa"><summary>Answer</summary><p>Policy iteration usually needs fewer iterations, but each one includes a full evaluation of the policy, so each iteration costs more.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why the Markov property matters for solving an MDP</summary>
+      <p class="qq">What would break without it?</p>
+      <details class="aa"><summary>Answer</summary><p>Without it, the best action would depend on the whole history, not on the state alone. The Markov property is what lets a value be attached to each state and a policy be a simple map from states to actions.</p></details>
+    </details></li>
+  </ul>
+</div>
+
+<!-- ============================== RL ============================== -->
+<h2>Reinforcement Learning (RL)</h2>
+<h3>Topics</h3>
+<ul>
+  <li>Why we can no longer solve the MDP directly</li>
+  <li>What can be learned</li>
+  <li>Model-based vs. model-free learning</li>
+  <li>Bootstrapping: what it is and where it shows up in the Q-learning update</li>
+  <li>The parameters α, γ and ε and what each controls</li>
+  <li>The learning rate
+    <ul><li>What happens if it is set to 0? To 1?</li></ul>
+  </li>
+  <li>The Q-learning update rule</li>
+  <li>How to calculate the sample (target)</li>
+  <li>Passive vs. active reinforcement learning</li>
+  <li>Exploration vs. exploitation</li>
+  <li>Exploration methods (such as ε-greedy)</li>
+  <li>Exploration functions: where they are used and why</li>
+  <li>Q-learning: what it learns, and why learning Q-values lets the agent act without a model</li>
+</ul>
+<div class="outcomes">
+  <h4>Know</h4>
+  <ul>
+    <li><details class="o"><summary>Say what is unknown in reinforcement learning (transitions and rewards) and what the agent learns from instead</summary>
+      <p class="qq">Why can we not run value iteration?</p>
+      <details class="aa"><summary>Answer</summary><p>Value iteration needs the transition probabilities and the rewards, and the agent does not know them. It has to learn from experience: the states, actions and rewards it observes while acting.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Distinguish model-based from model-free learning, and passive from active learning</summary>
+      <p class="qq">Define the four terms.</p>
+      <details class="aa"><summary>Answer</summary><p>Model-based: estimate the transitions and rewards from experience, then solve the resulting MDP. Model-free: learn values or Q-values directly, with no model. Passive: the agent follows a given policy and learns how good it is. Active: the agent chooses its own actions, so it must also decide when to explore.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what an agent can learn from experience: a model (the transitions and rewards), values, Q-values or a policy</summary>
+      <p class="qq">Which of these does Q-learning learn?</p>
+      <details class="aa"><summary>Answer</summary><p>Q-values. The policy is then read off them by taking the action with the highest Q-value in each state.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what Q-learning learns</summary>
+      <p class="qq">What do its Q-values converge to?</p>
+      <details class="aa"><summary>Answer</summary><p>The Q-values of the optimal policy, provided the agent keeps exploring and the learning rate is reduced appropriately.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Define bootstrapping: updating an estimate using other estimates</summary>
+      <p class="qq">What would the alternative to bootstrapping be?</p>
+      <details class="aa"><summary>Answer</summary><p>Waiting until the episode ends and using the actual total reward that followed.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State the Q-learning update rule and what α, γ and ε control</summary>
+      <p class="qq">Write the update and say what each parameter does.</p>
+      <details class="aa"><summary>Answer</summary><p>Q(s, a) ← (1 − α) Q(s, a) + α [ r + γ max over a′ of Q(s′, a′) ]. The learning rate α sets how far each new sample moves the estimate. The discount γ sets how much future reward counts. The exploration rate ε is the probability of taking a random action.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Know that one Q-learning update changes only Q(s, a) for the state and action just experienced; every other Q-value stays the same</summary>
+      <p class="qq">Q(s, Up) = 2, Q(s, Down) = 5 and Q(s, Left) = 0. The agent takes Up in s, and the update gives Q(s, Up) = 3.5. What are Q(s, Down) and Q(s, Left) now, and which action does a greedy agent pick in s?</p>
+      <details class="aa"><summary>Answer</summary><p>They are still 5 and 0, because only the Q-value of the action that was taken changes. The greedy agent picks Down: 5 is still the highest.</p></details>
+    </details></li>
+    <li>Know that rewards may be shown on transitions or on states, and that in our worksheets and exams a reward shown on a state is received when the agent transitions into that state</li>
+  </ul>
+  <h4>Calculate</h4>
+  <ul>
+    <li><details class="o"><summary>Identify the immediate reward r to use in the sample (target) for a Q-learning update</summary>
+      <p class="qq">The agent is in s, moves East and lands in s′, which is labelled −1 (received on entering). What is r?</p>
+      <details class="aa"><summary>Answer</summary><p>−1.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compute the sample (target) and the updated Q-value for one Q-learning update, including when the next state is terminal</summary>
+      <p class="qq">Q(s, a) = 4. The agent takes a, receives r = 2 and lands in s′, where the Q-values are 6 and 2. With α = 0.5 and γ = 0.5, what is the new Q(s, a)? What would it be if s′ were terminal?</p>
+      <details class="aa"><summary>Answer</summary><p>Sample: 2 + 0.5 × 6 = 5. New value: 0.5 × 4 + 0.5 × 5 = 4.5. If s′ is terminal there is no future value, so the sample is 2 and the new value is 0.5 × 4 + 0.5 × 2 = 3.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say which action a greedy agent picks after an update</summary>
+      <p class="qq">After an update, Q(s, North) = 3, Q(s, South) = 4.5 and Q(s, East) = 4. What does a greedy agent do in s?</p>
+      <details class="aa"><summary>Answer</summary><p>It goes South, the action with the highest Q-value.</p></details>
+    </details></li>
+  </ul>
+  <h4>Reason about</h4>
+  <ul>
+    <li><details class="o"><summary>Explain where bootstrapping appears in the Q-learning update</summary>
+      <p class="qq">Which term is it?</p>
+      <details class="aa"><summary>Answer</summary><p>The term max over a′ of Q(s′, a′). It is the agent's own current estimate of the future, used inside the target for another estimate.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Distinguish the immediate reward r from the state values and Q-values in an update: r is observed from the environment, while the values are the agent's current estimates</summary>
+      <p class="qq">In the sample r + γ max Q(s′, a′), which part is observed and which part is estimated?</p>
+      <details class="aa"><summary>Answer</summary><p>r is observed: the environment has just handed it to the agent. The Q-values of s′ are estimates the agent has built up so far, and they may still be wrong.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain what happens when the learning rate is 0 and when it is 1</summary>
+      <p class="qq">What does the agent do in each case?</p>
+      <details class="aa"><summary>Answer</summary><p>At 0 the Q-value never changes, so the agent learns nothing. At 1 the old estimate is thrown away and replaced by the latest sample, so the values jump around with every noisy experience.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why learning Q-values lets the agent choose actions without a model</summary>
+      <p class="qq">Why are state values alone not enough?</p>
+      <details class="aa"><summary>Answer</summary><p>Choosing an action from state values needs a one-step lookahead, which uses the transition probabilities and rewards. With Q-values the agent just takes the action with the highest value.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain the trade-off between exploration and exploitation, and what ε-greedy and exploration functions each do about it</summary>
+      <p class="qq">How do the two methods differ?</p>
+      <details class="aa"><summary>Answer</summary><p>Exploiting uses what the agent already believes is best; exploring tries other actions in case they are better. ε-greedy takes a random action with probability ε. An exploration function makes actions that have been tried only a few times look better than their current estimate, so the agent seeks them out, and the bonus fades as they are tried more.</p></details>
+    </details></li>
+    <li><details class="o"><summary>For a described scenario: explain why it is reinforcement learning, formulate it, choose an algorithm and name the parameters to tune</summary>
+      <p class="qq">A thermostat must learn to keep a building comfortable. It does not know how the building responds to heating and cooling, and it gets a comfort rating after each adjustment. Analyse it.</p>
+      <details class="aa"><summary>Answer</summary><p>Reinforcement learning, because how the building responds and what earns a good rating are unknown and must be learned by trying. States: for example the temperature and the time of day. Actions: heat, cool, do nothing. Reward: the comfort rating. Algorithm: Q-learning with ε-greedy action choice. Parameters: α, γ and ε.</p></details>
+    </details></li>
+  </ul>
+</div>
+
+<!-- ============================== LOGIC ============================== -->
+<h2>Logic</h2>
+<h3>Topics</h3>
+<p class="label">Knowledge representation and reasoning</p>
+<ul>
+  <li>What a knowledge base is; TELL and ASK</li>
+  <li>The two things we need: a language to represent knowledge and an inference algorithm</li>
+  <li>Sound vs. complete inference procedures</li>
+  <li>Deduction, induction and abduction, and which is sound</li>
+  <li>Entailment (KB ⊨ α) and what it means</li>
+  <li>Why KB ⊭ α is not the same as KB ⊨ ¬α</li>
+  <li>Models, entailment defined through models, and satisfiability</li>
+</ul>
+<p class="label">Propositional logic</p>
+<ul>
+  <li>Syntax (symbols, connectives, sentences) and semantics (truth tables, including implication)</li>
+  <li>Inference with truth tables: sound and complete, but exponential</li>
+  <li>Inference rules: modus ponens, modus tollens, and-introduction, and-elimination, double-negation elimination, resolution</li>
+  <li>Inference with rules as a search, and why it is exponential in the worst case</li>
+  <li>Forward chaining and backward chaining: how each works and why they are linear</li>
+  <li>Horn clauses: what they are, why chaining needs them, and sentences that cannot be written as Horn clauses</li>
+</ul>
+<p class="label">First-order logic</p>
+<ul>
+  <li>Limitations of propositional logic</li>
+  <li>Terms (constants, variables, function applications); functions vs. predicates</li>
+  <li>Universal and existential quantifiers; translating English sentences into first-order logic</li>
+  <li>Nested quantifiers and why their order matters</li>
+  <li>Relationships between the quantifiers (De Morgan's laws for ∀ and ∃)</li>
+</ul>
+<p class="label">Inference in first-order logic</p>
+<ul>
+  <li>Why truth tables and plain inference rules are not enough</li>
+  <li>Substitution: SUBST and the {x/term} notation</li>
+  <li>Universal elimination: any ground term may be substituted</li>
+  <li>Existential elimination: only a new constant that is not already in the KB</li>
+  <li>Generalized Modus Ponens, and forward and backward chaining with it</li>
+  <li>Unification: what UNIFY returns (not the algorithm itself)</li>
+  <li>Why Generalized Modus Ponens is not complete</li>
+  <li>Resolution: the rule; unit resolution (fast, not complete) vs. full resolution</li>
+  <li>Resolution refutation in propositional and first-order logic: negate the goal, look for a contradiction</li>
+  <li>Conjunctive normal form, and converting sentences to it, including Skolemization</li>
+  <li>Resolution is sound and complete but exponential; first-order logic is semi-decidable</li>
+  <li>Limitations of first-order logic (exceptions, uncertainty, time)</li>
+</ul>
+<div class="outcomes">
+  <h4>Know</h4>
+  <ul>
+    <li><details class="o"><summary>Define knowledge base, entailment, and sound and complete inference</summary>
+      <p class="qq">What do "sound" and "complete" mean for an inference procedure?</p>
+      <details class="aa"><summary>Answer</summary><p>Sound: everything it derives is entailed by the KB, so it never derives something false. Complete: everything the KB entails can be derived.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what TELL and ASK do</summary>
+      <p class="qq">What is each operation?</p>
+      <details class="aa"><summary>Answer</summary><p>TELL adds a fact or rule to the knowledge base. ASK poses a question, and the reasoning engine answers it by inference from what the knowledge base contains.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Name the two things a knowledge-based system needs (a language and an inference algorithm) and the properties we want from each</summary>
+      <p class="qq">Which properties do we want?</p>
+      <details class="aa"><summary>Answer</summary><p>The language should be expressive, unambiguous, context independent and compositional. The algorithm should be sound, complete and efficient.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Distinguish deduction, induction and abduction, and say which one is sound</summary>
+      <p class="qq">"Every swan I have seen is white, so all swans are white." Which kind of inference is this, and is it sound?</p>
+      <details class="aa"><summary>Answer</summary><p>Induction: generalizing from examples. It is not sound. Deduction derives what must be true and is sound. Abduction picks the best explanation and is not sound.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Define model and satisfiability, and state entailment in terms of models</summary>
+      <p class="qq">Give the three definitions.</p>
+      <details class="aa"><summary>Answer</summary><p>A model of a sentence is a world in which the sentence is true. A sentence, or a set of sentences, is satisfiable if it has at least one model. KB ⊨ α when every model of the KB is also a model of α.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Describe the syntax and semantics of propositional logic</summary>
+      <p class="qq">What does each of the two words cover?</p>
+      <details class="aa"><summary>Answer</summary><p>Syntax: which strings count as sentences, built from symbols, the connectives ¬, ∧, ∨, ⇒, ⇔ and parentheses. Semantics: what a sentence means, that is, its truth value once each symbol has been given one, as defined by the truth tables of the connectives.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State the inference rules: modus ponens, modus tollens, and-introduction, and-elimination, double-negation elimination, resolution</summary>
+      <p class="qq">State modus ponens and modus tollens.</p>
+      <details class="aa"><summary>Answer</summary><p>Modus ponens: from P ⇒ Q and P, infer Q. Modus tollens: from P ⇒ Q and ¬Q, infer ¬P.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Describe how forward chaining and backward chaining proceed: from the facts toward the goal, and from the goal back to the facts</summary>
+      <p class="qq">What is the first thing each one looks at?</p>
+      <details class="aa"><summary>Answer</summary><p>Forward chaining starts from the known facts and fires any rule whose left side is fully known, adding its right side, until the goal appears. Backward chaining starts from the goal, finds a rule with the goal on its right side, and tries to prove everything on that rule's left side.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Describe terms, functions, predicates and quantifiers in first-order logic</summary>
+      <p class="qq">What is the difference between a function and a predicate?</p>
+      <details class="aa"><summary>Answer</summary><p>A function returns an object, such as MotherOf(John). A predicate returns true or false, such as isMother(Mary, John).</p></details>
+    </details></li>
+    <li><details class="o"><summary>Define Horn clause and conjunctive normal form</summary>
+      <p class="qq">Give the shape of each.</p>
+      <details class="aa"><summary>Answer</summary><p>Horn clause: a conjunction of positive literals implying one positive literal, such as A ∧ B ⇒ X, which is the same as ¬A ∨ ¬B ∨ X. Conjunctive normal form: a conjunction of clauses, where each clause is a disjunction of literals.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what UNIFY takes and what it returns</summary>
+      <p class="qq">What are its input and output?</p>
+      <details class="aa"><summary>Answer</summary><p>It takes two sentences and returns a substitution that makes them identical, or reports failure if there is none.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State the resolution rule, and distinguish unit resolution from full resolution</summary>
+      <p class="qq">What is the rule, and how does unit resolution restrict it?</p>
+      <details class="aa"><summary>Answer</summary><p>From F ∨ P and ¬P ∨ G, infer F ∨ G. Unit resolution requires one of the two clauses to be a single literal. It is fast but not complete in general. Full resolution allows any two clauses.</p></details>
+    </details></li>
+    <li><details class="o"><summary>List the steps of resolution refutation: convert to conjunctive normal form, add the negated goal, resolve until a contradiction appears</summary>
+      <p class="qq">What signals that the proof has succeeded?</p>
+      <details class="aa"><summary>Answer</summary><p>Two clauses resolve to nothing at all, such as R and ¬R. That is a contradiction, which shows the negated goal cannot hold.</p></details>
+    </details></li>
+    <li><details class="o"><summary>List the steps for converting a sentence to conjunctive normal form, in order</summary>
+      <p class="qq">Give the steps for first-order logic.</p>
+      <details class="aa"><summary>Answer</summary><p>Eliminate implications. Apply De Morgan's laws so negations sit on atoms only. Standardize variables. Move quantifiers left. Skolemize: eliminate existential quantifiers, then drop universal ones. Distribute ∨ over ∧. Flatten nested conjunctions and disjunctions. Propositional logic uses the same list without the three quantifier steps.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Say what Skolemization does: it removes existential quantifiers by introducing a new constant or a new function</summary>
+      <p class="qq">What replaces the existentially quantified variable?</p>
+      <details class="aa"><summary>Answer</summary><p>A new constant that appears nowhere else in the KB, or, when the existential quantifier is inside a universal one, a new function of the universally quantified variable.</p></details>
+    </details></li>
+    <li><details class="o"><summary>State what semi-decidable means for first-order logic: an entailed sentence can always be proved in finite time, but for a sentence that is not entailed the procedure may never stop</summary>
+      <p class="qq">Resolution has been running for a long time without finding a proof. What can you conclude?</p>
+      <details class="aa"><summary>Answer</summary><p>Nothing yet. The sentence may not be entailed, or the proof may simply not have been found so far. There is no general way to tell the two apart.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Name what first-order logic handles poorly: exceptions, uncertainty, time</summary>
+      <p class="qq">Give an example of the exceptions problem.</p>
+      <details class="aa"><summary>Answer</summary><p>"Every human hand has five fingers" is a useful rule that is not true of every hand, and plain first-order logic has no way to say "normally".</p></details>
+    </details></li>
+  </ul>
+  <h4>Calculate</h4>
+  <ul>
+    <li><details class="o"><summary>Fill in a truth table for a sentence, including implication</summary>
+      <p class="qq">What is the truth value of P ⇒ Q in each of the four rows?</p>
+      <details class="aa"><summary>Answer</summary><p>True, except when P is true and Q is false. In particular it is true whenever P is false.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Use a truth table to decide whether a KB entails a sentence</summary>
+      <p class="qq">The KB contains P ⇒ Q and P. Does it entail Q?</p>
+      <details class="aa"><summary>Answer</summary><p>Yes. The only row in which both KB sentences are true is P true, Q true, and Q is true in that row.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Decide whether a set of sentences is satisfiable, and give an assignment that satisfies it</summary>
+      <p class="qq">Is {P ∨ Q, ¬P} satisfiable? Is {P ⇒ Q, P, ¬Q}?</p>
+      <details class="aa"><summary>Answer</summary><p>The first is: P false, Q true. The second is not: P and P ⇒ Q force Q to be true, which contradicts ¬Q.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Derive a sentence with inference rules, naming the rule used at each step</summary>
+      <p class="qq">The KB contains S ∧ T ⇒ R, S, and T. Derive R.</p>
+      <details class="aa"><summary>Answer</summary><p>And-introduction on S and T gives S ∧ T. Modus ponens with S ∧ T ⇒ R gives R.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Prove a query with forward chaining and with backward chaining on a Horn-clause KB</summary>
+      <p class="qq">The KB contains P ⇒ Q, P ∧ Q ⇒ R, and P. Prove R both ways.</p>
+      <details class="aa"><summary>Answer</summary><p>Forward: P and P ⇒ Q give Q; P and Q with P ∧ Q ⇒ R give R. Backward: to prove R, prove P and Q. P is a fact. To prove Q, prove P, which is a fact. Nothing is left to prove, so R holds.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Decide whether a sentence is a Horn clause or can be rewritten as one</summary>
+      <p class="qq">Which of these are Horn clauses: A ∧ B ⇒ C; A ⇒ B ∨ C; A ∧ ¬B ⇒ C?</p>
+      <details class="aa"><summary>Answer</summary><p>Only the first. The second has two positive literals on the right. The third is ¬A ∨ B ∨ C once rewritten, which again has two positive literals.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Classify each symbol in a first-order sentence as a constant, variable, function or predicate</summary>
+      <p class="qq">Classify the symbols in ∀x Loves(x, MotherOf(Bob)).</p>
+      <details class="aa"><summary>Answer</summary><p>x is a variable, Bob is a constant, MotherOf is a function and Loves is a predicate.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Translate between English and first-order logic in both directions, including nested quantifiers</summary>
+      <p class="qq">Write "Every cat has a tail" in first-order logic. Read ∃x isCat(x) ∧ ¬isBlack(x) in English.</p>
+      <details class="aa"><summary>Answer</summary><p>∀x isCat(x) ⇒ hasTail(x). "There is a cat that is not black." Note that ∀ normally goes with ⇒ and ∃ with ∧.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Rewrite a quantified sentence using the other quantifier (for example, ¬∀x P(x) as ∃x ¬P(x))</summary>
+      <p class="qq">Rewrite ¬∃x P(x) using ∀.</p>
+      <details class="aa"><summary>Answer</summary><p>∀x ¬P(x).</p></details>
+    </details></li>
+    <li><details class="o"><summary>Apply a substitution, universal elimination, existential elimination and Generalized Modus Ponens</summary>
+      <p class="qq">Apply universal elimination with {x/John} to ∀x Tall(x) ⇒ GoodAtBasketball(x). Apply existential elimination to ∃x President(x, USA).</p>
+      <details class="aa"><summary>Answer</summary><p>Tall(John) ⇒ GoodAtBasketball(John). For the second, President(K, USA), where K is a new constant that does not already appear in the KB.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Find a substitution that makes two simple sentences identical, or say that none exists</summary>
+      <p class="qq">Unify Knows(John, x) with Knows(y, Mary). Then unify Knows(John, x) with Knows(Bill, Mary).</p>
+      <details class="aa"><summary>Answer</summary><p>First pair: {y/John, x/Mary}. Second pair: it fails, because John and Bill are different constants.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Prove a query in a first-order KB by forward or backward chaining with Generalized Modus Ponens, giving the substitution at each step</summary>
+      <p class="qq">The KB contains ∀x isDog(x) ⇒ likes(x, Bones) and isDog(Rex). Prove likes(Rex, Bones).</p>
+      <details class="aa"><summary>Answer</summary><p>Generalized Modus Ponens with the substitution {x/Rex}: isDog(Rex) matches the left side of the rule, so likes(Rex, Bones) follows.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Apply the resolution rule to two clauses</summary>
+      <p class="qq">Resolve P ∨ Q with ¬P ∨ R.</p>
+      <details class="aa"><summary>Answer</summary><p>Q ∨ R.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Complete a resolution refutation proof, including the substitutions used in first-order logic</summary>
+      <p class="qq">The KB contains P ∨ Q, ¬P ∨ R, and ¬Q ∨ R. Prove R by resolution refutation.</p>
+      <details class="aa"><summary>Answer</summary><p>Add ¬R. Resolve ¬R with ¬P ∨ R to get ¬P. Resolve ¬R with ¬Q ∨ R to get ¬Q. Resolve ¬P with P ∨ Q to get Q. Resolve Q with ¬Q: nothing is left, which is a contradiction. So R is entailed.</p></details>
+      <p class="qq">The KB contains (1) ¬cat(x) ∨ likes(x, Fish), (2) ¬cat(x) ∨ ¬likes(x, y) ∨ eats(x, y), and (3) cat(Ziggy). Prove eats(Ziggy, Fish) by resolution refutation, giving the substitution at each step.</p>
+      <details class="aa"><summary>Answer</summary><p>(4) Negate the goal: ¬eats(Ziggy, Fish). (5) From 2 and 4 with {x/Ziggy, y/Fish}: ¬cat(Ziggy) ∨ ¬likes(Ziggy, Fish). (6) From 3 and 5: ¬likes(Ziggy, Fish). (7) From 1 and 6 with {x/Ziggy}: ¬cat(Ziggy). (8) From 3 and 7: nothing is left, which is a contradiction. So eats(Ziggy, Fish) is entailed.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Convert a propositional or first-order sentence to conjunctive normal form</summary>
+      <p class="qq">Convert P ⇒ (Q ∧ R).</p>
+      <details class="aa"><summary>Answer</summary><p>Eliminate the implication: ¬P ∨ (Q ∧ R). Distribute ∨ over ∧: (¬P ∨ Q) ∧ (¬P ∨ R).</p></details>
+    </details></li>
+    <li><details class="o"><summary>Skolemize a sentence: replace an existentially quantified variable with a new constant, or with a new function of the universally quantified variables it depends on</summary>
+      <p class="qq">Skolemize ∃x P(x). Then Skolemize ∀x ∃y has(x, y).</p>
+      <details class="aa"><summary>Answer</summary><p>P(A), where A is a new constant. For the second, has(x, F(x)), where F is a new function: y depends on x, so it becomes a function of x, and the universal quantifier is then dropped.</p></details>
+    </details></li>
+  </ul>
+  <h4>Reason about</h4>
+  <ul>
+    <li><details class="o"><summary>Explain why failing to prove a sentence does not make it false</summary>
+      <p class="qq">The KB does not entail B. Does it entail ¬B?</p>
+      <details class="aa"><summary>Answer</summary><p>Not necessarily. The KB may simply say nothing about B, so B is true in some of its models and false in others. B is false only if the KB entails ¬B.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why proving with inference rules is a search, and why it can be exponential</summary>
+      <p class="qq">What are the states and the operators?</p>
+      <details class="aa"><summary>Answer</summary><p>A state is the set of sentences known so far. The operators are the inference rules. At each step many rules can be applied to many combinations of sentences, so the number of possibilities grows exponentially.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why forward and backward chaining are fast, and why they need Horn clauses</summary>
+      <p class="qq">Why is the restriction needed?</p>
+      <details class="aa"><summary>Answer</summary><p>Both rely on modus ponens alone, which needs rules of the form "these facts together imply this one fact". With every rule in that form, each rule needs to fire only once, so the work is linear in the size of the KB.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain what propositional logic cannot express that first-order logic can</summary>
+      <p class="qq">Why is JohnIsTall together with TallPeople ⇒ GoodAtBasketball not enough to conclude that John is good at basketball?</p>
+      <details class="aa"><summary>Answer</summary><p>The symbols are unrelated as far as propositional logic is concerned. It cannot talk about individuals and their properties, or state a rule about all individuals.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why truth tables and the propositional inference rules are not enough on their own in first-order logic</summary>
+      <p class="qq">What has to happen before a rule such as modus ponens can be applied to a quantified sentence?</p>
+      <details class="aa"><summary>Answer</summary><p>The variables must be replaced by terms through substitution. A truth table cannot be filled in for a quantified sentence, because its truth depends on every object.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why any ground term may replace a universally quantified variable, but only a new constant may replace an existentially quantified one</summary>
+      <p class="qq">The KB contains ∃x isCat(x) ∧ isBlack(x) and isCat(Ziggy). Why can we not substitute Ziggy for x?</p>
+      <details class="aa"><summary>Answer</summary><p>The sentence says some cat is black, not that Ziggy is. Substituting Ziggy would add a claim the KB never made. A new constant stands for "whichever cat it is" and claims nothing about any known individual. A universal sentence is about everything, so any ground term is safe.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why the order of nested quantifiers matters</summary>
+      <p class="qq">Compare ∀x ∃y loves(x, y) with ∃y ∀x loves(x, y).</p>
+      <details class="aa"><summary>Answer</summary><p>The first says everyone loves someone, possibly a different person for each. The second says there is one particular person whom everyone loves.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why a Skolem function, and not a single new constant, is needed when an existential quantifier sits inside a universal one</summary>
+      <p class="qq">What goes wrong if ∀x person(x) ⇒ ∃y heart(y) ∧ has(x, y) is Skolemized with a constant H?</p>
+      <details class="aa"><summary>Answer</summary><p>It would say every person has H, the very same heart. A function F(x) gives each person their own.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why deriving a contradiction from the KB plus the negated goal proves the goal</summary>
+      <p class="qq">Why is that a proof?</p>
+      <details class="aa"><summary>Answer</summary><p>A contradiction means there is no world in which the KB is true and the goal is false. So the goal is true in every world where the KB is true, which is what entailment means.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Compare truth tables, chaining and resolution on soundness, completeness, speed and the KB format each requires</summary>
+      <p class="qq">Summarize the three.</p>
+      <details class="aa"><summary>Answer</summary><p>Truth tables: sound and complete, exponential, propositional logic only. Chaining: sound and linear, but needs Horn clauses and is complete only for them. Resolution: sound and complete, needs conjunctive normal form, exponential in the worst case.</p></details>
+    </details></li>
+    <li><details class="o"><summary>Explain why Generalized Modus Ponens is not complete</summary>
+      <p class="qq">Give a KB that entails something it cannot derive.</p>
+      <details class="aa"><summary>Answer</summary><p>Rains ⇒ StaysHome and ¬Rains ⇒ StaysHome. StaysHome must be true either way, but the second rule is not a Horn clause and neither left side is a known fact, so Generalized Modus Ponens has nothing to fire.</p></details>
+    </details></li>
+    <li><details class="o"><summary>For a described scenario: explain why it is a knowledge representation and reasoning problem, say what the facts, rules and query are, name inference techniques that can solve it, and give an advantage and a disadvantage of each</summary>
+      <p class="qq">A pharmacy system must decide whether a drug is safe for a patient, given the patient's record and general medical rules. What type of problem is this, what are its three parts, and which techniques could solve it?</p>
+      <details class="aa"><summary>Answer</summary><p>Knowledge representation and reasoning: the answer is not stored anywhere and has to be inferred from facts and rules. Facts: what is known about this patient, such as "Paul is taking aspirin". Rules: general knowledge, such as "taking aspirin ⇒ a blood thinner is not safe". Query: the question to ask, such as "is Apixaban safe for Paul?". Techniques: forward or backward chaining, which is fast but needs Horn clauses; and resolution refutation, which works for any KB in conjunctive normal form but can be slow.</p></details>
+    </details></li>
+  </ul>
+</div>
+
+<script>
+  function setAll(selector, open) {
+    document.querySelectorAll(selector).forEach(function (d) { d.open = open; });
+  }
+</script>
+</body>
+</html>
